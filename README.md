@@ -4,6 +4,10 @@ A cross-platform shopping app for Android and iOS, built with **React Native (Ex
 
 Features: product catalog with search, category filters and sorting, infinite scrolling, product details, wishlist, cart (optimistic updates, saved offline), Stripe checkout, order history with status tracking, and push notifications for order updates.
 
+## Screenshots
+
+_Add screenshots to `docs/screenshots/` and link them here._
+
 ---
 
 ## Run it
@@ -143,7 +147,7 @@ The wishlist heart uses the same pattern.
 
 - After sign-in the app asks for permission, gets an **Expo push token** and sends it to the API.
 - When an order changes status, the server sends a push via Expo's push service, which delivers through **FCM** on Android and APNs on iOS.
-- The **Simulate next status** button on the order screen plays the warehouse role so you can demo this.
+- The **Simulate next status** button on the order screen plays the warehouse role, which is useful for testing notifications.
 
 ### 8. Server design
 
@@ -153,16 +157,10 @@ The wishlist heart uses the same pattern.
 
 ---
 
-## Interview cheat sheet
+## Roadmap
 
-**Why RTK Query instead of fetching in `useEffect`?** Caching, request de-duplication, loading/error state, refetch on focus/reconnect and cache invalidation come built in. Less code and fewer bugs (race conditions, stale data).
-
-**How do optimistic updates work and what if the request fails?** Patch the cache in `onQueryStarted`, await `queryFulfilled`, and call `patch.undo()` on failure. Then reconcile with the server's response.
-
-**How did you keep the list smooth on mid-range Android?** Fixed item height + `getItemLayout`, memoised cards with stable callbacks, smaller render windows, `removeClippedSubviews`, cached images with `expo-image`, debounced search and paginated loading.
-
-**How do you secure payments?** The server calculates the amount, card data only touches Stripe, and the server verifies the PaymentIntent before creating the order. Secret keys live only on the server.
-
-**How does auth persist and expire?** JWT in AsyncStorage, restored on launch; any 401 triggers sign-out. For production I'd move the token to `expo-secure-store` and add refresh tokens.
-
-**What would you improve next?** Secure storage for the token, refresh tokens, a product catalog stored in MongoDB with an admin panel, Stripe webhooks instead of polling the intent, server-side search indexes, and E2E tests with Maestro or Detox.
+- Store the JWT in `expo-secure-store` and add refresh tokens
+- Move the product catalog into MongoDB with an admin panel
+- Confirm payments with Stripe webhooks
+- Server-side search indexes
+- End-to-end tests with Maestro or Detox
